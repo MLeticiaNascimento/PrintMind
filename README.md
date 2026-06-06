@@ -40,64 +40,68 @@ Tech Stack
     Trimesh
     UV
 
-Architecture
-        User
-        │
-        ▼
-        Agent Node
-        │
-        ▼
-        Router
-        ├── Chat Pipeline
-        │     └── LLM + Tools
-        │
-        └── 3D Generation Pipeline
-            │
-            ▼
-        Generate 3D Node
-            │
-            ▼
-        Validator Node
-            │
-            ▼
-        Geometry Node
-            │
-            ▼
-            STL Export
+## 📁 Project Structure
 
+```text
+src/
+│
+├── agent/
+│   └── router.py
+│
+├── app/
+│   └── graph.py
+│
+├── chat/
+│   ├── chat_node.py
+│   └── llm_service.py
+│
+├── generation/
+│   ├── generate_3d_node.py
+│   ├── validator_node.py
+│   └── schema.py
+│
+├── nodes/
+│   ├── agent_node.py
+│   └── geometry_node.py
+│
+├── engine/
+│   └── export.py
+│
+├── state/
+│   └── state.py
+│
+└── main.py
+```
 
+## 🏗️ Architecture
 
+```text
+                 ┌───────────────┐
+                 │     User      │
+                 └───────┬───────┘
+                         │
+                         ▼
+                 ┌───────────────┐
+                 │ Agent Router  │
+                 └───────┬───────┘
+                         │
+         ┌───────────────┴───────────────┐
+         │                               │
+         ▼                               ▼
 
-Project Structure
-        src/
-        │
-        ├── agent/
-        │   └── router.py
-        │
-        ├── app/
-        │   └── graph.py
-        │
-        ├── chat/
-        │   ├── chat_node.py
-        │   └── llm_service.py
-        │
-        ├── generation/
-        │   ├── generate_3d_node.py
-        │   ├── validator_node.py
-        │   └── schema.py
-        │
-        ├── nodes/
-        │   ├── agent_node.py
-        │   └── geometry_node.py
-        │
-        ├── engine/
-        │   └── export.py
-        │
-        ├── state/
-        │   └── state.py
-        │
-        └── main.py
-
-
-Run
-    uv run python src/main.py
+  ┌─────────────┐               ┌────────────────┐
+  │ Chat Mode   │               │ 3D Generation  │
+  └──────┬──────┘               └───────┬────────┘
+         │                              │
+         ▼                              ▼
+   LLM + Tools                  Generate JSON
+                                        │
+                                        ▼
+                                 Validate Scene
+                                        │
+                                        ▼
+                                 Create Geometry
+                                        │
+                                        ▼
+                                   Export STL
+```
